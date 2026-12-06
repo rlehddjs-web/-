@@ -1,0 +1,203 @@
+{
+ "version": 2,
+ "name": "jpgeneral",
+ "size": [
+  492,
+  1000
+ ],
+ "feetY": 995,
+ "head": {
+  "center": [
+   245.0,
+   506.0
+  ],
+  "diameter": 485.0
+ },
+ "skin": "#f2ccc5",
+ "layers": {
+  "legL": {
+   "file": "legL.png",
+   "box": [
+    168,
+    862,
+    26,
+    135
+   ],
+   "pivot": [
+    186.0,
+    868.3
+   ]
+  },
+  "legR": {
+   "file": "legR.png",
+   "box": [
+    299,
+    862,
+    26,
+    135
+   ],
+   "pivot": [
+    306.0,
+    868.4
+   ]
+  },
+  "armL": {
+   "file": "armL.png",
+   "box": [
+    41,
+    651,
+    88,
+    129
+   ],
+   "pivot": [
+    112.2,
+    666.0
+   ]
+  },
+  "armR": {
+   "file": "armR.png",
+   "box": [
+    364,
+    651,
+    89,
+    129
+   ],
+   "pivot": [
+    379.5,
+    666.1
+   ]
+  },
+  "body": {
+   "file": "body.png",
+   "box": [
+    47,
+    534,
+    398,
+    334
+   ],
+   "pivot": [
+    246.0,
+    868.4
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "box": [
+    2,
+    2,
+    487,
+    562
+   ],
+   "pivot": [
+    245.0,
+    563.0
+   ]
+  }
+ },
+ "order": [
+  "legL",
+  "legR",
+  "armL",
+  "armR",
+  "body",
+  "head"
+ ],
+ "faces": {
+  "smug": {
+   "file": "faces/smug.png",
+   "size": [
+    334,
+    420
+   ],
+   "pivot": [
+    166.5,
+    378.1
+   ],
+   "center": [
+    166.5,
+    340.0
+   ],
+   "diameter": 324.0
+  },
+  "laughing": {
+   "file": "faces/laughing.png",
+   "size": [
+    357,
+    420
+   ],
+   "pivot": [
+    178.5,
+    385.7
+   ],
+   "center": [
+    178.5,
+    345.0
+   ],
+   "diameter": 346.0
+  },
+  "shocked": {
+   "file": "faces/shocked.png",
+   "size": [
+    334,
+    420
+   ],
+   "pivot": [
+    166.5,
+    376.1
+   ],
+   "center": [
+    166.5,
+    338.0
+   ],
+   "diameter": 324.0
+  },
+  "furious": {
+   "file": "faces/furious.png",
+   "size": [
+    333,
+    420
+   ],
+   "pivot": [
+    166.0,
+    376.0
+   ],
+   "center": [
+    166.0,
+    338.0
+   ],
+   "diameter": 323.0
+  },
+  "terrified": {
+   "file": "faces/terrified.png",
+   "size": [
+    335,
+    420
+   ],
+   "pivot": [
+    167.0,
+    376.2
+   ],
+   "center": [
+    167.0,
+    338.0
+   ],
+   "diameter": 325.0
+  },
+  "neutral": {
+   "file": "faces/neutral.png",
+   "size": [
+    332,
+    420
+   ],
+   "pivot": [
+    165.5,
+    375.8
+   ],
+   "center": [
+    165.5,
+    338.0
+   ],
+   "diameter": 322.0
+  }
+ }
+}

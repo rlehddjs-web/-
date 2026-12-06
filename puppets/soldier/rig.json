@@ -1,0 +1,227 @@
+{
+ "version": 2,
+ "name": "soldier",
+ "size": [
+  488,
+  1000
+ ],
+ "feetY": 995,
+ "head": {
+  "center": [
+   243.5,
+   237.0
+  ],
+  "diameter": 482.0
+ },
+ "skin": "#fceee1",
+ "layers": {
+  "legL": {
+   "file": "legL.png",
+   "box": [
+    184,
+    875,
+    17,
+    122
+   ],
+   "pivot": [
+    191.0,
+    881.5
+   ]
+  },
+  "legR": {
+   "file": "legR.png",
+   "box": [
+    284,
+    874,
+    17,
+    123
+   ],
+   "pivot": [
+    292.2,
+    880.5
+   ]
+  },
+  "armL": {
+   "file": "armL.png",
+   "box": [
+    5,
+    537,
+    106,
+    160
+   ],
+   "pivot": [
+    94.0,
+    553.4
+   ],
+   "hand": [
+    30.18979057591623,
+    664.6760471204188
+   ]
+  },
+  "armR": {
+   "file": "armR.png",
+   "box": [
+    372,
+    533,
+    109,
+    164
+   ],
+   "pivot": [
+    388.0,
+    548.8
+   ],
+   "hand": [
+    455.5062213490504,
+    664.7865094957433
+   ]
+  },
+  "body": {
+   "file": "body.png",
+   "box": [
+    54,
+    459,
+    371,
+    422
+   ],
+   "pivot": [
+    241.6,
+    881.0
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "box": [
+    3,
+    3,
+    482,
+    485
+   ],
+   "pivot": [
+    243.0,
+    488.0
+   ]
+  }
+ },
+ "order": [
+  "legL",
+  "legR",
+  "armL",
+  "armR",
+  "body",
+  "head"
+ ],
+ "eyes": [
+  {
+   "c": [
+    171.0,
+    312.5
+   ],
+   "r": 13.5
+  },
+  {
+   "c": [
+    315.5,
+    312.5
+   ],
+   "r": 13.5
+  }
+ ],
+ "faces": {
+  "happy": {
+   "file": "faces/happy.png",
+   "size": [
+    377,
+    420
+   ],
+   "pivot": [
+    188.0,
+    384.1
+   ],
+   "center": [
+    188.0,
+    193.0
+   ],
+   "diameter": 367.0
+  },
+  "nervous": {
+   "file": "faces/nervous.png",
+   "size": [
+    381,
+    420
+   ],
+   "pivot": [
+    190.0,
+    385.2
+   ],
+   "center": [
+    190.0,
+    192.0
+   ],
+   "diameter": 371.0
+  },
+  "shocked": {
+   "file": "faces/shocked.png",
+   "size": [
+    380,
+    420
+   ],
+   "pivot": [
+    189.5,
+    387.7
+   ],
+   "center": [
+    189.5,
+    195.0
+   ],
+   "diameter": 370.0
+  },
+  "shouting": {
+   "file": "faces/shouting.png",
+   "size": [
+    380,
+    420
+   ],
+   "pivot": [
+    189.5,
+    385.7
+   ],
+   "center": [
+    189.5,
+    193.0
+   ],
+   "diameter": 370.0
+  },
+  "earscover": {
+   "file": "faces/earscover.png",
+   "size": [
+    380,
+    420
+   ],
+   "pivot": [
+    189.5,
+    386.7
+   ],
+   "center": [
+    189.5,
+    194.0
+   ],
+   "diameter": 370.0
+  },
+  "neutral": {
+   "file": "faces/neutral.png",
+   "size": [
+    379,
+    420
+   ],
+   "pivot": [
+    189.0,
+    384.2
+   ],
+   "center": [
+    189.0,
+    192.0
+   ],
+   "diameter": 369.0
+  }
+ }
+}

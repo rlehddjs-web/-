@@ -1,0 +1,227 @@
+{
+ "version": 2,
+ "name": "villager",
+ "size": [
+  531,
+  1000
+ ],
+ "feetY": 995,
+ "head": {
+  "center": [
+   269.5,
+   247.0
+  ],
+  "diameter": 514.0
+ },
+ "skin": "#fcf0e4",
+ "layers": {
+  "legL": {
+   "file": "legL.png",
+   "box": [
+    160,
+    851,
+    20,
+    146
+   ],
+   "pivot": [
+    169.2,
+    859.0
+   ]
+  },
+  "legR": {
+   "file": "legR.png",
+   "box": [
+    300,
+    851,
+    19,
+    146
+   ],
+   "pivot": [
+    309.5,
+    858.9
+   ]
+  },
+  "armL": {
+   "file": "armL.png",
+   "box": [
+    3,
+    585,
+    87,
+    187
+   ],
+   "pivot": [
+    70.2,
+    603.4
+   ],
+   "hand": [
+    26.525714285714287,
+    737.1548051948052
+   ]
+  },
+  "armR": {
+   "file": "armR.png",
+   "box": [
+    392,
+    587,
+    85,
+    185
+   ],
+   "pivot": [
+    410.3,
+    604.8
+   ],
+   "hand": [
+    452.34805194805193,
+    737.0633766233766
+   ]
+  },
+  "body": {
+   "file": "body.png",
+   "box": [
+    62,
+    486,
+    356,
+    374
+   ],
+   "pivot": [
+    239.4,
+    858.9
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "box": [
+    3,
+    3,
+    525,
+    513
+   ],
+   "pivot": [
+    240.0,
+    515.0
+   ]
+  }
+ },
+ "order": [
+  "legL",
+  "legR",
+  "armL",
+  "armR",
+  "body",
+  "head"
+ ],
+ "eyes": [
+  {
+   "c": [
+    165.5,
+    325.5
+   ],
+   "r": 17.5
+  },
+  {
+   "c": [
+    319.0,
+    325.0
+   ],
+   "r": 18.0
+  }
+ ],
+ "faces": {
+  "worried": {
+   "file": "faces/worried.png",
+   "size": [
+    390,
+    420
+   ],
+   "pivot": [
+    197.0,
+    383.5
+   ],
+   "center": [
+    197.0,
+    189.0
+   ],
+   "diameter": 373.0
+  },
+  "crying": {
+   "file": "faces/crying.png",
+   "size": [
+    392,
+    420
+   ],
+   "pivot": [
+    197.5,
+    385.0
+   ],
+   "center": [
+    197.5,
+    189.0
+   ],
+   "diameter": 376.0
+  },
+  "shocked": {
+   "file": "faces/shocked.png",
+   "size": [
+    392,
+    420
+   ],
+   "pivot": [
+    197.5,
+    385.0
+   ],
+   "center": [
+    197.5,
+    189.0
+   ],
+   "diameter": 376.0
+  },
+  "whisper": {
+   "file": "faces/whisper.png",
+   "size": [
+    387,
+    420
+   ],
+   "pivot": [
+    195.0,
+    381.4
+   ],
+   "center": [
+    195.0,
+    189.0
+   ],
+   "diameter": 369.0
+  },
+  "happy": {
+   "file": "faces/happy.png",
+   "size": [
+    388,
+    420
+   ],
+   "pivot": [
+    194.5,
+    384.0
+   ],
+   "center": [
+    194.5,
+    189.0
+   ],
+   "diameter": 374.0
+  },
+  "neutral": {
+   "file": "faces/neutral.png",
+   "size": [
+    387,
+    420
+   ],
+   "pivot": [
+    193.5,
+    383.0
+   ],
+   "center": [
+    193.5,
+    189.0
+   ],
+   "diameter": 372.0
+  }
+ }
+}
