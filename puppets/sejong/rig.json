@@ -1,0 +1,219 @@
+{
+ "version": 2,
+ "name": "sejong",
+ "size": [
+  650,
+  1000
+ ],
+ "feetY": 994,
+ "head": {
+  "center": [
+   322.5,
+   384.0
+  ],
+  "diameter": 488.0
+ },
+ "skin": "#f7ebdf",
+ "layers": {
+  "legL": {
+   "file": "legL.png",
+   "box": [
+    249,
+    914,
+    14,
+    82
+   ],
+   "pivot": [
+    255.5,
+    919.5
+   ]
+  },
+  "legR": {
+   "file": "legR.png",
+   "box": [
+    387,
+    914,
+    14,
+    82
+   ],
+   "pivot": [
+    393.5,
+    919.5
+   ]
+  },
+  "armL": {
+   "file": "armL.png",
+   "box": [
+    4,
+    597,
+    98,
+    51
+   ],
+   "pivot": [
+    83.6,
+    629.5
+   ]
+  },
+  "armR": {
+   "file": "armR.png",
+   "box": [
+    547,
+    597,
+    99,
+    51
+   ],
+   "pivot": [
+    564.5,
+    629.6
+   ]
+  },
+  "body": {
+   "file": "body.png",
+   "box": [
+    86,
+    521,
+    477,
+    399
+   ],
+   "pivot": [
+    324.5,
+    919.5
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "box": [
+    78,
+    4,
+    490,
+    547
+   ],
+   "pivot": [
+    324.0,
+    550.0
+   ]
+  }
+ },
+ "order": [
+  "legL",
+  "legR",
+  "armL",
+  "armR",
+  "body",
+  "head"
+ ],
+ "eyes": [
+  {
+   "c": [
+    242.5,
+    382.5
+   ],
+   "r": 13.5
+  },
+  {
+   "c": [
+    408.0,
+    382.5
+   ],
+   "r": 14.0
+  }
+ ],
+ "faces": {
+  "happy": {
+   "file": "faces/happy.png",
+   "size": [
+    342,
+    420
+   ],
+   "pivot": [
+    170.5,
+    373.9
+   ],
+   "center": [
+    170.5,
+    261.0
+   ],
+   "diameter": 332.0
+  },
+  "amazed": {
+   "file": "faces/amazed.png",
+   "size": [
+    342,
+    420
+   ],
+   "pivot": [
+    170.5,
+    371.9
+   ],
+   "center": [
+    170.5,
+    259.0
+   ],
+   "diameter": 332.0
+  },
+  "shocked": {
+   "file": "faces/shocked.png",
+   "size": [
+    342,
+    420
+   ],
+   "pivot": [
+    171.0,
+    378.6
+   ],
+   "center": [
+    171.0,
+    266.0
+   ],
+   "diameter": 331.0
+  },
+  "stern": {
+   "file": "faces/stern.png",
+   "size": [
+    340,
+    420
+   ],
+   "pivot": [
+    169.5,
+    374.3
+   ],
+   "center": [
+    169.5,
+    262.0
+   ],
+   "diameter": 330.0
+  },
+  "sad": {
+   "file": "faces/sad.png",
+   "size": [
+    340,
+    420
+   ],
+   "pivot": [
+    169.5,
+    376.3
+   ],
+   "center": [
+    169.5,
+    264.0
+   ],
+   "diameter": 330.0
+  },
+  "neutral": {
+   "file": "faces/neutral.png",
+   "size": [
+    339,
+    420
+   ],
+   "pivot": [
+    169.0,
+    367.9
+   ],
+   "center": [
+    169.0,
+    256.0
+   ],
+   "diameter": 329.0
+  }
+ }
+}

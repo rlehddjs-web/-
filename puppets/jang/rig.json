@@ -117,5 +117,103 @@
    ],
    "r": 13.5
   }
- ]
+ ],
+ "faces": {
+  "proud": {
+   "file": "faces/proud.png",
+   "size": [
+    421,
+    420
+   ],
+   "pivot": [
+    210.0,
+    378.0
+   ],
+   "center": [
+    210.0,
+    189.0
+   ],
+   "diameter": 405.0
+  },
+  "concentrating": {
+   "file": "faces/concentrating.png",
+   "size": [
+    421,
+    420
+   ],
+   "pivot": [
+    210.0,
+    378.0
+   ],
+   "center": [
+    210.0,
+    189.0
+   ],
+   "diameter": 405.0
+  },
+  "shocked": {
+   "file": "faces/shocked.png",
+   "size": [
+    420,
+    420
+   ],
+   "pivot": [
+    210.0,
+    378.0
+   ],
+   "center": [
+    210.0,
+    189.0
+   ],
+   "diameter": 405.0
+  },
+  "nervous": {
+   "file": "faces/nervous.png",
+   "size": [
+    420,
+    420
+   ],
+   "pivot": [
+    209.5,
+    377.5
+   ],
+   "center": [
+    209.5,
+    189.0
+   ],
+   "diameter": 404.0
+  },
+  "crying": {
+   "file": "faces/crying.png",
+   "size": [
+    419,
+    420
+   ],
+   "pivot": [
+    209.5,
+    377.5
+   ],
+   "center": [
+    209.5,
+    189.0
+   ],
+   "diameter": 404.0
+  },
+  "neutral": {
+   "file": "faces/neutral.png",
+   "size": [
+    419,
+    420
+   ],
+   "pivot": [
+    209.5,
+    377.5
+   ],
+   "center": [
+    209.5,
+    189.0
+   ],
+   "diameter": 404.0
+  }
+ }
 }

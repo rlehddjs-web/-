@@ -1,0 +1,219 @@
+{
+ "version": 2,
+ "name": "nobi",
+ "size": [
+  512,
+  1000
+ ],
+ "feetY": 994,
+ "head": {
+  "center": [
+   264.5,
+   269.0
+  ],
+  "diameter": 456.0
+ },
+ "skin": "#faede0",
+ "layers": {
+  "legL": {
+   "file": "legL.png",
+   "box": [
+    150,
+    876,
+    23,
+    119
+   ],
+   "pivot": [
+    165.0,
+    882.3
+   ]
+  },
+  "legR": {
+   "file": "legR.png",
+   "box": [
+    302,
+    875,
+    23,
+    121
+   ],
+   "pivot": [
+    309.0,
+    882.1
+   ]
+  },
+  "armL": {
+   "file": "armL.png",
+   "box": [
+    4,
+    642,
+    58,
+    121
+   ],
+   "pivot": [
+    44.0,
+    658.9
+   ]
+  },
+  "armR": {
+   "file": "armR.png",
+   "box": [
+    408,
+    647,
+    63,
+    116
+   ],
+   "pivot": [
+    425.4,
+    664.1
+   ]
+  },
+  "body": {
+   "file": "body.png",
+   "box": [
+    11,
+    436,
+    452,
+    448
+   ],
+   "pivot": [
+    237.0,
+    882.2
+   ]
+  },
+  "head": {
+   "file": "head.png",
+   "box": [
+    31,
+    4,
+    477,
+    462
+   ],
+   "pivot": [
+    235.5,
+    465.0
+   ]
+  }
+ },
+ "order": [
+  "legL",
+  "legR",
+  "armL",
+  "armR",
+  "body",
+  "head"
+ ],
+ "eyes": [
+  {
+   "c": [
+    168.0,
+    305.0
+   ],
+   "r": 16.0
+  },
+  {
+   "c": [
+    306.5,
+    305.0
+   ],
+   "r": 16.0
+  }
+ ],
+ "faces": {
+  "curious": {
+   "file": "faces/curious.png",
+   "size": [
+    390,
+    420
+   ],
+   "pivot": [
+    194.5,
+    375.0
+   ],
+   "center": [
+    194.5,
+    216.0
+   ],
+   "diameter": 370.0
+  },
+  "happy": {
+   "file": "faces/happy.png",
+   "size": [
+    392,
+    420
+   ],
+   "pivot": [
+    195.5,
+    376.0
+   ],
+   "center": [
+    195.5,
+    217.0
+   ],
+   "diameter": 370.0
+  },
+  "shocked": {
+   "file": "faces/shocked.png",
+   "size": [
+    392,
+    420
+   ],
+   "pivot": [
+    196.0,
+    376.5
+   ],
+   "center": [
+    196.0,
+    217.0
+   ],
+   "diameter": 371.0
+  },
+  "concentrating": {
+   "file": "faces/concentrating.png",
+   "size": [
+    394,
+    420
+   ],
+   "pivot": [
+    197.0,
+    373.5
+   ],
+   "center": [
+    197.0,
+    214.0
+   ],
+   "diameter": 371.0
+  },
+  "nervous": {
+   "file": "faces/nervous.png",
+   "size": [
+    393,
+    420
+   ],
+   "pivot": [
+    196.0,
+    373.5
+   ],
+   "center": [
+    196.0,
+    214.0
+   ],
+   "diameter": 371.0
+  },
+  "neutral": {
+   "file": "faces/neutral.png",
+   "size": [
+    395,
+    420
+   ],
+   "pivot": [
+    197.0,
+    375.3
+   ],
+   "center": [
+    197.0,
+    215.0
+   ],
+   "diameter": 373.0
+  }
+ }
+}
