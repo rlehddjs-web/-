@@ -48,7 +48,7 @@ function validate(s) {
     if (c.pos !== undefined && !isVec(c.pos, 3)) errs.push(`character ${c.id}: "pos" must be [x, y, z]`);
     if (c.puppet !== undefined) file(String(c.puppet).replace(/\/+$/, '') + '/rig.json', `character ${c.id} puppet`);
   }
-  const types = new Set(['house', 'box', 'crate', 'barrel', 'wall', 'tree', 'post', 'plane', 'model', 'cannon', 'ballcut', 'pavilion', 'flag', 'ball', 'tent', 'rack', 'bale', 'logs', 'torch', 'fence', 'rock', 'grass', 'patch', 'shield', 'pine', 'bush', 'choga', 'footprint', 'target']);
+  const types = new Set(['house', 'box', 'crate', 'barrel', 'wall', 'tree', 'post', 'plane', 'model', 'cannon', 'ballcut', 'pavilion', 'flag', 'ball', 'tent', 'rack', 'bale', 'logs', 'torch', 'fence', 'rock', 'grass', 'patch', 'shield', 'pine', 'bush', 'choga', 'footprint', 'target', 'gama', 'clocktower', 'bell', 'doll', 'armillary', 'jail', 'jaildoor', 'gear', 'bench', 'hall']);
   for (const [i, p] of (Array.isArray(s.props) ? s.props : []).entries()) {
     if (!p || !types.has(p.type)) { errs.push(`props[${i}]: unknown type "${p && p.type}"`); continue; }
     if (p.pos !== undefined && !isVec(p.pos, 3)) errs.push(`props[${i}]: "pos" must be [x, y, z]`);
@@ -111,6 +111,8 @@ function resolveTimeline(s) {
     keys: (f.keys || []).map((k, j) => ({ ...k, t: timeOf(k.t, `fx[${i}].keys[${j}].t`) + (k.dt || 0) })) }));
   s._fx.forEach((f, i) => { if (f.dt) { if (f.t !== undefined) f.t += f.dt; } if (f.dt0 && f.t0 !== undefined) f.t0 += f.dt0; if (f.dt1 && f.t1 !== undefined) f.t1 += f.dt1; });
   s._overlays = (s.overlays || []).map((o, i) => ({ ...o, t0: timeOf(o.t0, `overlays[${i}].t0`), t1: o.t1 !== undefined ? timeOf(o.t1, `overlays[${i}].t1`) : timeOf(o.t0, `overlays[${i}].t0`) + (o.dur || 1.5) }));
+  s.props = (s.props || []).map((p, i) => ({ ...p, t0: tv(p.t0, `props[${i}].t0`), t1: tv(p.t1, `props[${i}].t1`),
+    anim: p.anim ? p.anim.map((k, j) => ({ ...k, t: timeOf(k.t, `props[${i}].anim[${j}].t`) + (k.dt || 0) })) : undefined }));
   // captions: 1-2 words, changing on the word
   const cap = s.captions; s._captions = [];
   const clean = (w) => w.replace(/^["'\u201c\u2018(]+/, '').replace(/["'\u201d\u2019).,;:\u2026]+$/, '');

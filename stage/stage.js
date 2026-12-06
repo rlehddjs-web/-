@@ -142,6 +142,9 @@ function drawHold(g, type, s, t) {
     g.fillStyle = gr; g.beginPath(); g.arc(0, -0.75 * s, 0.6 * s, 0, 6.283); g.fill();
     outlineFill(() => { g.beginPath(); g.moveTo(0, -0.6 * s - fh); g.quadraticCurveTo(fw, -0.65 * s, 0, -0.58 * s); g.quadraticCurveTo(-fw, -0.65 * s, 0, -0.6 * s - fh); }, '#ff9a2e');
     g.fillStyle = '#ffe27a'; g.beginPath(); g.ellipse(0, -0.66 * s, fw * 0.4, fh * 0.35, 0, 0, 6.283); g.fill();
+  } else if (type === 'paddle') {                 // gonjang: long flat wooden punishment paddle
+    outlineFill(() => { g.beginPath(); g.rect(-0.03 * s, -0.5 * s, 0.06 * s, 0.6 * s); }, '#6b4429');
+    outlineFill(() => { g.beginPath(); g.roundRect(-0.09 * s, -1.6 * s, 0.18 * s, 1.15 * s, 0.05 * s); }, '#b07a45');
   } else if (type === 'stone') {
     outlineFill(() => { g.beginPath(); g.ellipse(0, -0.2 * s, 0.42 * s, 0.3 * s, 0.1, 0, 6.283); }, '#9a929c');
     g.fillStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.ellipse(-0.14 * s, -0.32 * s, 0.12 * s, 0.06 * s, -0.3, 0, 6.283); g.fill();
@@ -390,6 +393,66 @@ async function makeProp(p) {
     for (const [x, y, r] of [[58, 88, 24], [100, 58, 26], [156, 58, 26], [198, 88, 24]]) { q.beginPath(); q.ellipse(x, y, r, r * 1.15, 0, 0, 6.283); q.fill(); }
     const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
     const s = p.size || 0.8, m = add(new THREE.PlaneGeometry(s, s), new THREE.MeshStandardMaterial({ map: tx, transparent: true, depthWrite: false, roughness: 1 }), 0.02); m.rotation.x = -Math.PI / 2; m.rotation.z = rad(p.angle || 0); m.userData.noInk = true; m.receiveShadow = true;
+  } else if (p.type === 'gama') {                 // royal palanquin; side -1/1 builds one broken half (pivot at the break), 0 the whole
+    const side = p.side || 0, w = 1.5, h = 1.25, d = 1.1, L = 4.4, half = side ? 0.5 : 1, cx = side * w / 4;
+    const lac = await surface('#8e2b23'), gold = await surface('#e0b13a'), wood = await surface('#6b4429'), roofM = await surface('#3d3540', p.roofTexture, [2, 1]);
+    const body = add(new THREE.BoxGeometry(w * half, h, d), lac, 0.55 + h / 2); body.position.x = cx;
+    if (p.band) { const b = add(new THREE.BoxGeometry(w * half + 0.02, 0.22, d + 0.02), await surface('#ffffff', p.band, [1, 0.3]), 0.55 + h - 0.15); b.position.x = cx; }
+    const win = add(new THREE.BoxGeometry(w * half * 0.55, h * 0.4, 0.04), await surface('#f0e2b8'), 0.55 + h * 0.6); win.position.set(cx, 0, d / 2 + 0.02);
+    const sh = new THREE.Shape(); sh.moveTo(-d / 2 - 0.3, 0); sh.lineTo(d / 2 + 0.3, 0); sh.lineTo(0, 0.6); sh.closePath();
+    const rg = new THREE.ExtrudeGeometry(sh, { depth: w * half + 0.3, bevelEnabled: false }); rg.translate(0, 0, -(w * half + 0.3) / 2);
+    const roof = add(rg, roofM, 0.55 + h); roof.rotation.y = Math.PI / 2; roof.position.x = cx;
+    const knob = add(new THREE.SphereGeometry(0.1, 10, 8), gold, 0.55 + h + 0.62); knob.position.x = side ? side * 0.05 : 0; if (side) knob.visible = side < 0;
+    for (const z of [-d / 2 - 0.08, d / 2 + 0.08]) { const pole = add(new THREE.CylinderGeometry(0.05, 0.05, L * half, 8), wood, 0.95); pole.rotation.z = Math.PI / 2; pole.position.set(side * L / 4, 0.95, z); }
+  } else if (p.type === 'clocktower') {           // jagyeokru: stepped bronze water jars, a tall tank, a wooden cabinet with a doll and a bell
+    const wood = await surface('#7a4e2c', p.texture, [1, 1]), bronze = await surface('#a8823e'), red = await surface('#9c3b2e');
+    add(new THREE.BoxGeometry(5.2, 0.4, 1.8), await surface('#9a929c'), 0.2);
+    [[-2.1, 2.6, 0.48], [-1.2, 1.9, 0.42], [-0.4, 1.3, 0.36]].forEach(([x, y, r]) => { const j = add(new THREE.CylinderGeometry(r, r * 0.8, 0.8, 18), bronze, y); j.position.x = x; const st = add(new THREE.CylinderGeometry(0.06, 0.06, y - 0.4, 8), wood, (y - 0.4) / 2 + 0.4); st.position.x = x; });
+    const tank = add(new THREE.CylinderGeometry(0.32, 0.32, 2.6, 16), bronze, 1.7); tank.position.x = 0.6;
+    const cab = add(new THREE.BoxGeometry(1.8, 3.2, 1.3), red, 2.0); cab.position.x = 1.9;
+    const top = add(new THREE.BoxGeometry(2.1, 0.25, 1.6), wood, 3.7); top.position.x = 1.9;
+    const shelf = add(new THREE.BoxGeometry(1.6, 0.08, 0.5), wood, 2.55); shelf.position.set(1.9, 0, 0.85);
+  } else if (p.type === 'bell') {                 // a small bronze bell hanging from a post
+    const bronze = await surface('#c99a3e'), wood = await surface('#6b4429'), s = p.scale || 1;
+    const b = add(new THREE.CylinderGeometry(0.12 * s, 0.22 * s, 0.32 * s, 16), bronze, -0.18 * s); const cap = add(new THREE.SphereGeometry(0.12 * s, 12, 8, 0, 6.283, 0, Math.PI / 2), bronze, -0.02 * s);
+  } else if (p.type === 'doll') {                 // tiny wooden striker doll; the group pivots at its shoulder
+    const s = p.scale || 1, skin = await surface('#f3e6d0'), robe = await surface(p.color || '#2c4a7a'), stick = await surface('#6b4429');
+    add(new THREE.SphereGeometry(0.13 * s, 14, 10), skin, 0.12 * s); add(new THREE.CylinderGeometry(0.09 * s, 0.14 * s, 0.32 * s, 12), robe, -0.12 * s);
+    const hat = add(new THREE.CylinderGeometry(0.1 * s, 0.12 * s, 0.08 * s, 12), await surface('#271925'), 0.25 * s);
+    const arm = add(new THREE.BoxGeometry(0.42 * s, 0.035 * s, 0.035 * s), stick, 0); arm.position.x = 0.21 * s;
+  } else if (p.type === 'armillary') {            // ganui / honcheonui: rings on a stand
+    const s = p.scale || 1, bronze = await surface('#b98d3e'), wood = await surface('#6b4429');
+    add(new THREE.CylinderGeometry(0.5 * s, 0.6 * s, 0.3 * s, 16), wood, 0.15 * s); add(new THREE.CylinderGeometry(0.06 * s, 0.06 * s, 0.9 * s, 8), wood, 0.6 * s);
+    for (const [rx, rz, r] of [[90, 0, 0.9], [90, 60, 0.82], [0, 0, 0.74], [90, -60, 0.66]]) { const t = add(new THREE.TorusGeometry(r * s, 0.035 * s, 8, 40), bronze, 1.5 * s); t.rotation.set(rad(rx), 0, rad(rz)); }
+    add(new THREE.SphereGeometry(0.1 * s, 12, 8), await surface('#d9534f'), 1.5 * s);
+  } else if (p.type === 'jail') {                 // wooden bar cell, open front (use jaildoor for the door)
+    const [w, h, d] = size3(p.size, [2.6, 2.4, 2]), wood = await surface('#5a3a24', p.texture, [1, 1]);
+    add(new THREE.BoxGeometry(w + 0.3, 0.22, d + 0.3), wood, h + 0.11); add(new THREE.BoxGeometry(w + 0.3, 0.15, d + 0.3), wood, 0.075);
+    for (let i = 0; i <= 10; i++) { const x = -w / 2 + i * w / 10; for (const z of [-d / 2]) { const b = add(new THREE.CylinderGeometry(0.05, 0.05, h, 8), wood, h / 2); b.position.set(x, 0, z); } }
+    for (let i = 0; i <= 7; i++) for (const x of [-w / 2, w / 2]) { const b = add(new THREE.CylinderGeometry(0.05, 0.05, h, 8), wood, h / 2); b.position.set(x, 0, -d / 2 + i * d / 7); }
+    for (const x of [-w / 2 + 0.25, w / 2 - 0.25]) { const b = add(new THREE.CylinderGeometry(0.07, 0.07, h, 8), wood, h / 2); b.position.set(x, 0, d / 2); }
+  } else if (p.type === 'jaildoor') {             // bar door; the group pivots at its left hinge
+    const w = p.w || 2.1, h = p.h || 2.3, wood = await surface('#5a3a24');
+    for (let i = 0; i <= 8; i++) { const b = add(new THREE.CylinderGeometry(0.045, 0.045, h, 8), wood, h / 2); b.position.x = i * w / 8; }
+    for (const y of [0.25, h - 0.25, h / 2]) { const r = add(new THREE.BoxGeometry(w, 0.1, 0.1), wood, y); r.position.x = w / 2; }
+  } else if (p.type === 'gear') {                 // wooden cog wheel standing upright (spins about z)
+    const r = p.r || 0.3, wood = await surface(p.color || '#b07a45');
+    const disc = add(new THREE.CylinderGeometry(r, r, 0.08, 24), wood, 0); disc.rotation.x = Math.PI / 2;
+    for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283, tth = add(new THREE.BoxGeometry(r * 0.28, r * 0.28, 0.08), wood, Math.sin(a) * r * 1.08); tth.position.x = Math.cos(a) * r * 1.08; tth.rotation.z = a; }
+    add(new THREE.CylinderGeometry(r * 0.2, r * 0.2, 0.14, 10), await surface('#4a3a3f'), 0).rotation.x = Math.PI / 2;
+  } else if (p.type === 'bench') {                // a work table
+    const [w, h, d] = size3(p.size, [2, 0.85, 0.8]), wood = await surface('#8a5a32', p.texture, [1, 1]);
+    add(new THREE.BoxGeometry(w, 0.1, d), wood, h); for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const l = add(new THREE.BoxGeometry(0.08, h, 0.08), wood, h / 2); l.position.set(sx * (w / 2 - 0.1), 0, sz * (d / 2 - 0.1)); }
+  } else if (p.type === 'hall') {                 // palace hall: stone platform, red pillars, dancheong beam, latticed walls, big tiled roof
+    const [w, h, d] = size3(p.size, [10, 3.4, 5]), stone = await surface('#b9b2a8', p.base, [w / 2, 1]), post = await surface('#9c3b2e'), wall = await surface('#efe2c4');
+    add(new THREE.BoxGeometry(w + 1.2, 0.7, d + 1.2), stone, 0.35);
+    const n = Math.max(4, Math.round(w / 2)); for (let i = 0; i <= n; i++) { const m = add(new THREE.CylinderGeometry(0.16, 0.18, h, 10), post, 0.7 + h / 2); m.position.set(-w / 2 + i * w / n, 0, d / 2 - 0.2); }
+    add(new THREE.BoxGeometry(w - 0.2, h - 0.6, 0.15), wall, 0.7 + (h - 0.6) / 2).position.z = -0.2;
+    for (let i = 0; i < n; i++) { const lat = add(new THREE.BoxGeometry(w / n * 0.7, (h - 0.6) * 0.6, 0.05), await surface('#c8a96a'), 0.7 + (h - 0.6) * 0.45); lat.position.set(-w / 2 + (i + 0.5) * w / n, 0, -0.1); }
+    const beam = add(new THREE.BoxGeometry(w + 0.4, 0.5, d), await surface('#ffffff', p.band, [w / 3, 0.5]), 0.7 + h + 0.25);
+    const roof = add(new THREE.ConeGeometry(1, 1, 4, 1), await surface(p.roof || '#4a4650', p.roofTexture, [6, 2]), 0.7 + h + 0.5 + (p.roofH || 2.2) / 2);
+    roof.rotation.y = Math.PI / 4; roof.scale.set((w + 3) * 0.72, p.roofH || 2.2, (d + 3) * 0.72);
+    add(new THREE.BoxGeometry(w * 0.5, 0.25, 0.3), await surface('#3d3540'), 0.7 + h + 0.5 + (p.roofH || 2.2) * 0.98);
   } else if (p.type === 'target') {               // archery target on a wooden stand
     const r = p.r || 0.6, c = canvasOf(256, 256), q = c.getContext('2d');
     for (const [rr, col] of [[128, '#f3ead6'], [104, '#c0392b'], [78, '#f3ead6'], [54, '#2c4a7a'], [28, '#f1c40f']]) { q.fillStyle = col; q.beginPath(); q.arc(128, 128, rr, 0, 6.283); q.fill(); }
@@ -397,7 +460,7 @@ async function makeProp(p) {
     const face = add(new THREE.CylinderGeometry(r, r, 0.12, 28), [await surface('#8a5a32'), new THREE.MeshStandardMaterial({ map: tx, roughness: 0.9 }), await surface('#8a5a32')], r + 0.5); face.rotation.x = Math.PI / 2;
     for (const sx of [-0.6, 0.6]) { const l = add(new THREE.CylinderGeometry(0.05, 0.06, r * 2 + 0.6, 6), await surface('#6b4429'), (r * 2 + 0.6) / 2); l.position.set(sx * r, 0, -0.15); l.rotation.z = sx * 0.25; }
   } else throw new Error('unknown prop type "' + p.type + '"');
-  grp.position.set(...(p.pos || [0, 0, 0])); if (p.rotY) grp.rotation.y = rad(p.rotY);
+  grp.position.set(...(p.pos || [0, 0, 0])); grp.rotation.set(rad(p.rotX || 0), rad(p.rotY || 0), rad(p.rotZ || 0));
   grp.traverse(o => { if (o.isMesh) { if (!o.userData.noInk) { o.castShadow = true; o.receiveShadow = true; o.layers.enable(1); } } });
   grp.userData.prop = p;
   return grp;
@@ -470,6 +533,7 @@ function makeInk(width, color) {
 
 
 // ------------------------------------------------------------ fx: moving bomb, fuse spark, explosion, camera shake, overlays
+const propAnims = [];
 const fxBalls = {}, fxBooms = [], fxShakes = [], fxFlashes = [], fxArrows = [], fxEyes = [], fxStars = [];
 function starTex() { const c = canvasOf(128, 128), q = c.getContext('2d'); q.translate(64, 64); q.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 22 : 54, a = i * Math.PI / 5 - Math.PI / 2; q.lineTo(Math.cos(a) * r, Math.sin(a) * r); } q.closePath(); q.fillStyle = '#ffd84a'; q.fill(); q.lineWidth = 9; q.strokeStyle = '#271925'; q.stroke(); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
 function glowTex(inner, outer) { const c = canvasOf(128, 128), g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 2, 64, 64, 62); gr.addColorStop(0, inner); gr.addColorStop(0.35, outer); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); }
@@ -536,7 +600,23 @@ function ballState(B, t) {
   }
   return { p, dist, vis };
 }
+function propAt(P, t) {                       // keys start at t and ease over `over` s: pos offset, rot [x,y,z] deg, scale
+  let prev = { pos: [0, 0, 0], rot: [0, 0, 0], scale: 1 };
+  for (const k of P.keys) {
+    const cur = { pos: k.pos ?? prev.pos, rot: k.rot ?? prev.rot, scale: k.scale ?? prev.scale }, ov = k.over ?? 0.3;
+    if (t < k.t) break;
+    if (t < k.t + ov) { const u = (t - k.t) / ov, e = k.ease === 'linear' ? u : k.ease === 'in' ? u * u : k.ease === 'out' ? 1 - (1 - u) * (1 - u) : smoothstep(0, 1, u);
+      return { pos: prev.pos.map((v, i) => lerp(v, cur.pos[i], e)), rot: prev.rot.map((v, i) => lerp(v, cur.rot[i], e)), sc: lerp(prev.scale, cur.scale, e) }; }
+    prev = cur;
+  }
+  return { pos: prev.pos, rot: prev.rot, sc: prev.scale };
+}
 function updateFx(t) {
+  for (const P of propAnims) {
+    const vis = t >= (P.p.t0 ?? -1e9) && t < (P.p.t1 ?? 1e9); P.g.visible = vis; if (!vis) continue;
+    const a = propAt(P, t); P.g.position.set(P.base.x + a.pos[0], P.base.y + a.pos[1], P.base.z + a.pos[2]);
+    P.g.rotation.set(P.rot0[0] + rad(a.rot[0]), P.rot0[1] + rad(a.rot[1]), P.rot0[2] + rad(a.rot[2]) + (P.p.spin ? t * P.p.spin : 0)); P.g.scale.setScalar(a.sc);
+  }
   setRoot.traverse(o => { if (o.userData.flame) { const f = 1 + 0.12 * Math.sin(t * 23 + o.id) + 0.08 * Math.sin(t * 41 + o.id * 3); o.scale.set(0.9 * f, 1.2 * (2 - f), 1); } });
   for (const B of Object.values(fxBalls)) {
     const st = ballState(B, t); B.grp.visible = st.vis; B.grp.position.copy(st.p).add(new THREE.Vector3(0, B.r, 0));
@@ -579,6 +659,18 @@ function updateFx(t) {
   }
 }
 function shakeOffset(t) { let a = 0; for (const k of fxShakes) { const u = t - k.t; if (u >= 0 && u < k.dur) a += k.amp * (1 - u / k.dur); } return a ? new THREE.Vector3(Math.sin(t * 91) * a, Math.sin(t * 77 + 1) * a, Math.sin(t * 63 + 2) * a * 0.5) : null; }
+function drawBook(o, t) {                      // an open record book; pages flip at o.flips (seconds from t0); the last spread is blank with a big '?'
+  const u = t - o.t0, a = Math.min(1, u / 0.25, (o.t1 - t) / 0.25), cx = W / 2, cy = o.y || 820, bw = 920, bh = 620;
+  octx.save(); octx.globalAlpha = a; octx.lineJoin = 'round';
+  octx.fillStyle = '#5a2f24'; octx.strokeStyle = LINE; octx.lineWidth = 10; octx.beginPath(); octx.roundRect(cx - bw / 2 - 26, cy - bh / 2 - 22, bw + 52, bh + 44, 24); octx.fill(); octx.stroke();
+  const flips = o.flips || [0.5, 1.0, 1.5], done = flips.filter(f => u >= f + 0.35).length, last = done >= flips.length;
+  const page = (x0, k, blank) => { octx.fillStyle = '#f4ead2'; octx.strokeStyle = LINE; octx.lineWidth = 7; octx.beginPath(); octx.rect(x0, cy - bh / 2, bw / 2, bh); octx.fill(); octx.stroke();
+    if (blank) return; octx.strokeStyle = '#3a2a30'; octx.lineWidth = 9; for (let c = 0; c < 6; c++) { const x = x0 + bw / 2 - 60 - c * 70; let y = cy - bh / 2 + 50; while (y < cy + bh / 2 - 60) { const l = 30 + 60 * hash('bk' + k + c + y); octx.beginPath(); octx.moveTo(x, y); octx.lineTo(x, Math.min(y + l, cy + bh / 2 - 50)); octx.stroke(); y += l + 26; } } };
+  page(cx - bw / 2, done * 2, last); page(cx, done * 2 + 1, last);
+  for (const f of flips) { const v = (u - f) / 0.35; if (v > 0 && v < 1) { const wv = bw / 2 * Math.cos(v * Math.PI); octx.fillStyle = '#fbf3df'; octx.strokeStyle = LINE; octx.lineWidth = 7; octx.beginPath(); octx.rect(cx + Math.min(0, wv), cy - bh / 2 - 10 * Math.sin(v * Math.PI), Math.abs(wv), bh); octx.fill(); octx.stroke(); } }
+  if (last) { const q = Math.min(1, (u - flips[flips.length - 1] - 0.35) / 0.2); octx.font = `800 ${Math.round(260 * (0.6 + 0.4 * q))}px ShortCaption, sans-serif`; octx.textAlign = 'center'; octx.textBaseline = 'middle'; octx.lineWidth = 26; octx.strokeStyle = LINE; octx.strokeText('?', cx, cy); octx.fillStyle = '#ff7b5c'; octx.fillText('?', cx, cy); }
+  octx.restore();
+}
 function drawOverlays(t) {
   let fl = 0; for (const f of fxFlashes) { const u = t - f.t; if (u >= 0 && u < 0.35) fl = Math.max(fl, f.a * (1 - u / 0.35)); }
   octx.save(); octx.scale(SCALE, SCALE);
@@ -592,9 +684,11 @@ function drawOverlays(t) {
       octx.globalAlpha = 1; continue;
     }
     if (o.type === 'vignette') { const a = Math.min(1, (t - o.t0) / 0.3, (o.t1 - t) / 0.3), gr = octx.createRadialGradient(W / 2, H / 2, H * 0.25, W / 2, H / 2, H * 0.75); gr.addColorStop(0, 'rgba(10,5,20,0)'); gr.addColorStop(1, `rgba(10,5,20,${(o.a ?? 0.7) * a})`); octx.fillStyle = gr; octx.fillRect(0, 0, W, H); continue; }
-    const a = Math.min(1, (t - o.t0) / 0.2, (o.t1 - t) / 0.2), px = o.size || 64; octx.globalAlpha = a;
+    if (o.type === 'book') { drawBook(o, t); continue; }
+    const a = Math.min(1, (t - o.t0) / 0.12, (o.t1 - t) / 0.2), px = o.size || 64, pop = o.pop === false ? 1 : 1 + 0.35 * Math.max(0, 1 - (t - o.t0) / 0.18); octx.globalAlpha = a;
+    octx.save(); octx.translate((o.x ?? 0.5) * W, o.y || 260); octx.rotate(rad(o.rot || 0)); octx.scale(pop, pop);
     octx.font = `800 ${px}px ShortCaption, sans-serif`; octx.textAlign = 'center'; octx.textBaseline = 'middle'; octx.lineJoin = 'round';
-    octx.strokeStyle = LINE; octx.lineWidth = px * 0.22; octx.strokeText(o.text, W / 2, o.y || 260); octx.fillStyle = o.color || '#ffd75e'; octx.fillText(o.text, W / 2, o.y || 260); octx.globalAlpha = 1; }
+    octx.strokeStyle = LINE; octx.lineWidth = px * 0.22; octx.strokeText(o.text, 0, 0); octx.fillStyle = o.color || '#ffd75e'; octx.fillText(o.text, 0, 0); octx.restore(); octx.globalAlpha = 1; }
   octx.restore();
 }
 
@@ -632,7 +726,7 @@ window.setup = async (spec) => {
       const x = x0 + (x1 - x0) * u, z = z0 + (z1 - z0) * v;
       if ((sc.avoid || []).some(a => x > a[0] && x < a[2] && z > a[1] && z < a[3])) continue;
       scat.push({ type: sc.type, pos: [x, 0, z], scale: (sc.scale || 0.5) * (0.6 + 0.8 * k), color: sc.color }); } }
-  for (const p of [...(spec.props || []), ...scat]) setRoot.add(await makeProp(p));
+  for (const p of [...(spec.props || []), ...scat]) { const g = await makeProp(p); setRoot.add(g); if (p.anim || p.t0 !== undefined || p.t1 !== undefined || p.spin) propAnims.push({ g, p, base: g.position.clone(), rot0: [rad(p.rotX || 0), rad(p.rotY || 0), rad(p.rotZ || 0)], keys: (p.anim || []).slice().sort((a, b) => a.t - b.t) }); }
   await buildFx(spec);
 
   if (spec.backdrop && spec.backdrop.image) {                // flat painting far behind the set, blurred, wrapped around the world

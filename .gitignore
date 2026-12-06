@@ -3,3 +3,4 @@ out/check*/
 out/check*.mp4
 __pycache__/
 *.bak_*
+out/*.log
